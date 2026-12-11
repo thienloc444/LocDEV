@@ -95,6 +95,8 @@ nav a:hover {
     text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
+    border: none;
+    cursor: pointer;
 }
 
 .btn:hover {
@@ -193,6 +195,48 @@ footer {
     font-size: 13px;
 }
 
+/* Khu vực JavaScript */
+.js-lab {
+    background: #0c1326;
+    text-align: center;
+}
+
+.js-box {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px;
+    background: #111c34;
+    border: 1px solid #273653;
+    border-radius: 16px;
+}
+
+.js-box h3 {
+    margin-bottom: 15px;
+}
+
+.js-box button {
+    margin: 6px;
+}
+
+#demoText {
+    margin: 15px 0;
+    color: #aab8d1;
+}
+
+#demoBox {
+    padding: 20px;
+    margin-top: 20px;
+    background: #243b75;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.counter-number {
+    font-size: 45px;
+    color: #70aaff;
+    margin: 15px;
+}
+
 @media (max-width: 600px) {
     header {
         padding: 15px 5%;
@@ -226,12 +270,13 @@ footer {
         <a href="#about">Giới thiệu</a>
         <a href="#skills">Kỹ năng</a>
         <a href="#projects">Dự án</a>
+        <a href="#javascript">Thực hành</a>
     </nav>
 </header>
 
 <div class="hero" id="home">
     <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
-    <h1>Xin chào, mình là <span>Loc.</span></h1>
+    <h1>Xin chào, mình là <span id="titleName">Loc.</span></h1>
     <p>
         Mình đang khám phá thế giới công nghệ,
         lập trình website và trí tuệ nhân tạo.
@@ -313,6 +358,49 @@ footer {
     </div>
 </section>
 
+<!-- Khu vực thực hành JavaScript -->
+<section class="js-lab" id="javascript">
+    <h2 class="section-title">JavaScript Playground</h2>
+    <p class="section-desc">
+        Khu vực thử nghiệm những chức năng lập trình mới.
+    </p>
+
+    <!-- Chức năng đổi màu -->
+    <div class="js-box">
+        <h3>🎨 Đổi màu tiêu đề</h3>
+        <button class="btn" onclick="changeColor()">Đổi màu chữ</button>
+        <button class="btn" onclick="resetColor()">Đặt lại màu</button>
+    </div>
+
+    <!-- Chức năng đổi nội dung -->
+    <div class="js-box">
+        <h3>✏️ Thay đổi nội dung</h3>
+        <p id="demoText">Chào mừng đến với LOC.DEV!</p>
+        <button class="btn" onclick="changeText()">Đổi nội dung</button>
+    </div>
+
+    <!-- Chức năng ẩn hiện -->
+    <div class="js-box">
+        <h3>👁️ Ẩn / hiện khung</h3>
+        <button class="btn" onclick="toggleBox()">Ẩn / Hiện</button>
+
+        <div id="demoBox">
+            <h3>Welcome to LOC.DEV</h3>
+            <p>Đây là khung thử nghiệm JavaScript.</p>
+        </div>
+    </div>
+
+    <!-- Bộ đếm -->
+    <div class="js-box">
+        <h3>🔢 Bộ đếm</h3>
+        <div class="counter-number" id="counter">0</div>
+
+        <button class="btn" onclick="decrease()">-</button>
+        <button class="btn" onclick="increase()">+</button>
+        <button class="btn" onclick="resetCounter()">Reset</button>
+    </div>
+</section>
+
 <section class="contact">
     <h2 class="section-title">Cảm ơn bạn đã ghé thăm!</h2>
     <p>Hành trình công nghệ của mình chỉ mới bắt đầu.</p>
@@ -320,8 +408,54 @@ footer {
 </section>
 
 <footer>
-    © 2026 LOC.DEV | Built with HTML & CSS
+    © 2026 LOC.DEV | Built with HTML, CSS & JavaScript
 </footer>
+
+<script>
+// 1. Đổi màu tiêu đề
+function changeColor() {
+    document.getElementById("titleName").style.color = "red";
+}
+
+function resetColor() {
+    document.getElementById("titleName").style.color = "#70aaff";
+}
+
+// 2. Đổi nội dung
+function changeText() {
+    document.getElementById("demoText").innerHTML =
+        "Chúc bạn học lập trình thật tốt!";
+}
+
+// 3. Ẩn / hiện khung
+function toggleBox() {
+    let box = document.getElementById("demoBox");
+
+    if (box.style.display === "none") {
+        box.style.display = "block";
+    } else {
+        box.style.display = "none";
+    }
+}
+
+// 4. Bộ đếm
+let count = 0;
+
+function increase() {
+    count++;
+    document.getElementById("counter").innerHTML = count;
+}
+
+function decrease() {
+    count--;
+    document.getElementById("counter").innerHTML = count;
+}
+
+function resetCounter() {
+    count = 0;
+    document.getElementById("counter").innerHTML = count;
+}
+</script>
 
 </body>
 </html>
